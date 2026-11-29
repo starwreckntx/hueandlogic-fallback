@@ -7,11 +7,21 @@
     <link>https://open.spotify.com/show/4tAojNhlFgo8W8VDPyghL8</link>
     <atom:link href="https://hueandlogic.com/api/rss" rel="self" type="application/rss+xml"/>
     <language>en-us</language>
-    <lastBuildDate>Sun, 15 Nov 2026 23:15:54 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 15:00:00 GMT</lastBuildDate>
     <managingEditor>Joseph Byram</managingEditor>
     <webMaster>Joseph Byram</webMaster>
     <spotify:show>https://open.spotify.com/show/4tAojNhlFgo8W8VDPyghL8</spotify:show>
     
+    <item>
+      <title>Don't Clone It. Recreate How It Felt.</title>
+      <description>I remade a 1997 sky-island strategy game as Driftspire, a free browser game. This is the method, including the parts I got wrong.</description>
+      <link>https://hueandlogic.com/articles/dont-clone-it-recreate-how-it-felt</link>
+      <guid isPermaLink="true">https://hueandlogic.com/articles/dont-clone-it-recreate-how-it-felt</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <category>AI</category>
+      <category>Multi-Agent Systems</category>
+      <category>Game Development</category>
+    </item>
     <item>
       <title>Build Your Own Multi-Agent Architecture That Survives a Change of Hands</title>
       <description>Outlook went down for nearly a day. The next afternoon every departure in the country was grounded by a telecom failure. You don't own the medium. You own the method: sealed packets, hash-chained logs, cross-model review.</description>

@@ -1,0 +1,58 @@
+Don't Clone It. Recreate How It Felt.
+
+I remade a 1997 sky-island strategy game as Driftspire, a free browser game. This is the method, including the parts I got wrong.
+
+Joe Byram, Hue & Logic Labs
+November 29, 2026 · 8 min read
+
+I pour metal for a living, and I still think about a strategy game from 1997. You lived on islands in a storm. You built bridges across the void, pulled power out of the sky, and tried to take the other side's leader. The game was NetStorm. The game I shipped is not.
+Driftspire is an original real-time strategy game about warring elemental sky-isles. You span the Squall with bridges, power towers with Aether, haul shards, and bind the rival Warden. It runs in a browser, with no installer and no account. You can play it here: https://starwreckntx.github.io/netstorm-recreation/
+
+Driftspire's title screen, in plain words.
+
+If you've got a game that never left you, this is how I remade the feel of mine, and how you can do the same without cloning the thing you loved.
+Write down what actually felt good
+Don't start with a feature list copied from a wiki. Start with the sensation that stuck.
+For me it was four things. Islands hanging in bad weather. Bridges you have to build, which can crack, settle, or fall. A power grid you have to grow if you want your towers to mean anything. And a leader you protect, or take, to end the fight. Four elemental sides give the war a face: stone, wind, rain, and thunder.
+Genre mechanics are not a trademark. Sky islands, bridge building, energy grids, capturing a leader — those are a kind of game. A name is a trademark. So is a unit roster, a faction title, a piece of official art, a level layout lifted off the original. If you want to remake the game that wouldn't leave you alone, describe the feel in your own words first. Then give everything a new name, and mean it.
+Don't clone the IP
+I'm going to be honest about the first days. The early commits were too close. They still carried names from the original game.
+On the night of November 19 we ripped them out. The game became Driftspire. The commander became a Warden. Capture became Binding. The carriers became Haulers. The resource became Aether Shards, pulled from Aether Vents. The void between isles became the Squall. The four sides became the Order of Stone, the Heralds of Wind, the Keepers of Rain, and the Lords of Thunder, each with its own towers, shields, aircraft, and spells. Neutral Aether powers the grid unless a generator is attuned to one element.
+We wrote that canon down in a naming guide, and we put a lint in the gate checker. Every verify run scans the tracked files for banned terms. If an old word sneaks back in, the build fails. That's the difference between intending to be original and being able to prove it.
+We also pulled the recreation plan out of the repo and kept going as an original game, with original art. You can love a classic and still refuse to ship its identity.
+Break the work into gates you can fail
+A remake dies when it stays a pile of "and then we'll also." Driftspire grew into 26 gates. Each one had a job, a test suite, and a rule: you don't advance until verification passes.
+The first set, G0 through G14, is the production game: the engine, the islands, the bridges, the economy, combat, Warden capture, a real browser renderer, then campaign missions, an AI planner, weather, and the world map. The Horizon set, H8 through H14, is juice: sampled audio, spatial sound, GPU particles, storm and lightning, visual polish. Gate Set III, P15 through P18, is the title screen and campaign atlas, ballistic combat and smart targeting, adaptive music, and Act II, including the Spire of Dominion.
+The checker is a small Python command. It runs the suites for the gate you're on, and it always runs the name lint. Advancing a gate writes a handoff into a ledger, commits the work, and tags it. Next session, you read the ledger and the state file instead of trying to remember a vibe.
+On a foundry floor you don't pour the next piece until the last one checks out. Same instinct. A pretty system that fails its tests, or drags an old name back in, does not ship.
+You approve. The crew builds.
+I didn't type the combat system. I set the gates, and a crew built against them: Jules, Kimi, ChatGPT, and Grok Bot. I played the build and said yes or not yet. The ledger recorded each handoff so the next session picked up the contracts, not a guess. That is the only way this gets done in two weeks without the story falling apart.
+The part I got wrong was the cadence. Saying yes to every gate, one at a time, for days, will flatten you. I felt it. You lose momentum when every small finish asks for another small permission. Toward the end I started approving a set at a time. Gate Set III — the title screen, the combat juice, the music, and Act II — went up as one review. I approved P15 through P18 together, and we locked the lot as v3.1.0 on the evening of November 28.
+Stay the approver. Batch the decisions. Don't turn yourself into a turnstile.
+Ship the playable loop first
+The morning of November 15, the first gates started landing. By 5:19 AM I had approved a live render of the playable loop: islands in the storm, bridges that crack and settle and fall, pathfinding, haulers on the vents, towers on a power grid, a Warden you can stun and bind, and a renderer you can actually play. By 6:41 AM we locked v1.0.0 through gate G10.
+That's the order that matters. Get a fight you can play, then add the campaign, the juice, and Act II. v2.0.0 locked the full production set on November 20. v3.0.0 locked the Horizon polish on November 27. v3.1.0 locked Gate Set III the next night: twenty-six gates, twenty-six test suites, all approved.
+Juice is worthless if there is no loop underneath it. Music and boss isles come after the bridges already mean something.
+Then make it friendly
+A finished systems game is not the same thing as a game a stranger can open. After 3.1 locked, the HUD still talked like a workshop: a gate-approval pill, raw coordinates, tiny type, no tooltips. On a phone the panels covered the fight.
+The next morning we tore that presentation apart and left the gameplay alone. The top bar now states the goal and the resources in plain words, with a tooltip on every chip. Build tools sit in a tile grid with a cost, a key, and a hint for the selected tool. If you can't afford something, the cost turns red. Developer controls are hidden unless you add a flag to the URL. Settings are Game, Sound, Graphics, and Advanced, not a list of gate names. The first time you reach the battlefield, a How to play overlay pauses the game and gives you the win condition in one sentence: bind the rival Warden. Five steps. Then you play.
+We also made the phone layout work: a compact top bar, a three-column build grid, and big buttons for rotating a bridge piece. The proper names stayed. Squall Atlas is still the Squall Atlas. Only the labels around the names got rewritten.
+A scripted playthrough of the new interface threw zero errors, and every gate suite still passed. That's the point of a presentation layer. You can be kind to a first-time player without reopening the engine.
+
+The first-run help. Win condition in one sentence, five steps, then you play.
+
+Same fight, after the labels learned to speak English.
+
+Put it on the web for free
+Driftspire is a zero-dependency ES module game. There is no bundler in the way of a refresh. Serve the folder, open a browser, play. That same tree is what GitHub Pages serves from main. The public repo is https://github.com/starwreckntx/netstorm-recreation, and the v3.1.0 release was cut from the existing tag, not a second one.
+Two practical notes, both earned the hard way. Test the live URL with and without a trailing slash. Ours failed to boot on the bare path until we added a redirect, because a relative script load climbed one directory too high. And if your repo still carries an old working title in its GitHub name, know that it will show up in the public URL. Ours does. The game is Driftspire. The address still remembers the starting point.
+Give it a title card
+
+The short intro: Hue & Logic Presents, then a glitch-in over the storm, ending on the Driftspire title.
+
+Once the game looked like itself, I wanted an intro that did too. We captured frames from the real islands — Stone Haven, Tempest Crossing, the four-Aspect fight, the Spire of Dominion — and used those stills as the first frame for each Veo shot. The long cut is a forty-three second rush over the archipelago, down the causeway, through a battle, and into the spire, landing on a DRIFTSPIRE title card.
+The short open is the one I'd put in front of a player. It starts with "Hue & Logic Presents," glitches me into the storm in my own voice and likeness, and hits the title on the word "Driftspire." The line is simple: the storm has four faces; only one can rise.
+Use the game's own pictures. Then watch what the model invents anyway. In our rush, the last couple of seconds turn the spire into a three-tower castle that is not in the game. I kept it because it hits, and I'm telling you it's a fake. That's the deal if you use a video model: you owe the audience the truth about the shot.
+The method, short
+Name the feel, not the roster. Give it original names, original art, and a lint that can fail the build. Cut the work into gates, and don't advance one you can't verify. Let a crew build. Mine was Jules, Kimi, ChatGPT, and Grok Bot. You stay the person who plays it and says yes, in batches you can stand. Ship the loop first. Then juice. Then a first-time interface. Then put it on the web.
+You can play Driftspire in a browser, free, no account. It's from Hue & Logic Labs. If a game never left you, start with the feel, give it a new name, and don't pour the next piece until the last one checks out.

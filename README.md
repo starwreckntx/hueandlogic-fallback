@@ -20,6 +20,19 @@ The native ARC panel and studio entrance use the public, text-only FrontDesk gat
 
 The public article index, library, sitemap and two static feeds include 14 approved articles. The feed URLs are `/api/articles` and `/api/rss`; each is an ordinary static file. The site has no server API routes. Future releases must preserve the approved content from this mirror and validate the complete output. The historical notes below describe earlier builds.
 
+
+## 2026-11-29: new article "dont-clone-it-recreate-how-it-felt"
+
+- Added `/articles/dont-clone-it-recreate-how-it-felt/` ("Don't Clone It. Recreate How It Felt."),
+  its media (title, how-to, and HUD stills, plus the short intro MP4), and entries in
+  `sitemap.xml`, `/api/articles`, and `/api/rss`. The homepage is unchanged. The article
+  page is a static page in the existing article chrome and CSS; it does not depend on a
+  new Next.js rebuild.
+- The `/articles` listing page is a hydrated Next build, so it was left untouched (editing
+  its HTML causes a React hydration error). The article is reachable from the existing
+  Articles nav by URL, and from the sitemap and feeds. A future full mirror rebuild can
+  add it to the listing.
+
 ## 2026-11-10 rebuild: prices filled in
 
 - The homepage offer cards and the tiers on `/logic/assessment` now show "from" prices.
