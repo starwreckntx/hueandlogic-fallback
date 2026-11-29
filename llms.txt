@@ -17,11 +17,12 @@ agent-first business. Humans get the spectrum; agents get the spec.
 
 - [Hue — Creative](https://hueandlogic.com/services): generative art systems, brand & visual
   identity, mixed-media and casting, audio-visual synthesis.
-- [Logic — Engineering](https://hueandlogic.com/services): AI applications, multi-agent
-  orchestration, RAG & data pipelines, full-stack platforms and deployment.
+- [Logic — Engineering](https://hueandlogic.com/logic/assessment): AI governance assessment and
+  AI workflow review, AI applications, multi-agent orchestration, RAG & data pipelines,
+  full-stack platforms and deployment.
 - [Sentinel — Security](https://hueandlogic.com/sentinel): security readiness walkthroughs,
   incident response and fractional security for small businesses; network engineering (CCNA) &
-  red-team background. AI governance & drift protocols, sovereign deployments.
+  red-team background, sovereign deployments.
 
 ## Engagement (the Forge)
 

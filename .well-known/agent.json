@@ -30,6 +30,7 @@
       "id": "logic.engineering",
       "label": "Logic — Engineering",
       "offerings": [
+        "AI governance assessment & AI workflow review",
         "AI applications & full-stack platforms",
         "multi-agent orchestration & tooling",
         "RAG, data pipelines & model integration",
@@ -42,7 +43,6 @@
       "offerings": [
         "network engineering & red-team background",
         "security readiness, incident response & fractional security",
-        "AI governance & drift protocols",
         "secure, sovereign deployments"
       ]
     }
