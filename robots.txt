@@ -4,5 +4,5 @@ Disallow: /admin
 Disallow: /console
 Disallow: /api
 
-Host: https://hueandlogic.com
-Sitemap: https://hueandlogic.com/sitemap.xml
+Host: https://www.hueandlogic.com
+Sitemap: https://www.hueandlogic.com/sitemap.xml
