@@ -16,10 +16,26 @@ This repository serves the public static site at www.hueandlogic.com. The custom
 
 ## ARC release candidate
 
-The native ARC panel and studio entrance use the public, text-only FrontDesk gateway. The published site contains the browser client and public email contact. The generated static pages use a single Next.js build with the production homepage and assessment prices, both November articles, their media and the Medium vs. Method explainer. The homepage preserves the existing first-arrival behavior and the `/?home` override.
+The native ARC panel and studio entrance call the Hue & Logic API at `https://api.hueandlogic.com/api/arc/chat` (Vercel). The contact form posts to `https://api.hueandlogic.com/api/contact` and keeps the mailto link. The published site contains only the browser client; keys stay on the API. The generated static pages use a single Next.js build with the production homepage and assessment prices, both November articles, their media and the Medium vs. Method explainer. The homepage preserves the existing first-arrival behavior and the `/?home` override.
 
 The public article index, library, sitemap and two static feeds include 14 approved articles. The feed URLs are `/api/articles` and `/api/rss`; each is an ordinary static file. The site has no server API routes. Future releases must preserve the approved content from this mirror and validate the complete output. The historical notes below describe earlier builds.
 
+
+## 2026-11-29: ARC chat and contact form use api.hueandlogic.com
+
+- Rebuilt every Next page from one build: site repo branch `pages/vercel-api-base`
+  (`66fa54e`, based on `arc-pages-restore`, the Nov 16 source), with
+  `NEXT_PUBLIC_API_BASE=https://api.hueandlogic.com node scripts/build-arc-pages.mjs`.
+- ARC (panel and the `/enter` doorkeeper) now posts to `https://api.hueandlogic.com/api/arc/chat`
+  instead of the FrontDesk gateway. `/contact` has its form back; it posts to
+  `https://api.hueandlogic.com/api/contact` (hidden honeypot field) and still links
+  `mailto:contact@hueandlogic.com`.
+- Visible text of every other rebuilt page is unchanged from the Nov 16 build.
+- Kept from this mirror, not overwritten: `sitemap.xml` (it lists the Nov 29 article and the
+  explainer), `/api/articles`, `/api/rss`, the Nov 29 article, the explainer, the swarm teaser
+  media, `CNAME`, `.nojekyll`, `_mirror/`. No file was removed; old `_next` files stay.
+- `python3 _mirror/xbuild_guard.py --check .` exits 0 (37 pages, one build).
+- Rollback: revert this commit.
 
 ## 2026-11-29: new article "dont-clone-it-recreate-how-it-felt"
 
