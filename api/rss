@@ -7,11 +7,22 @@
     <link>https://open.spotify.com/show/4tAojNhlFgo8W8VDPyghL8</link>
     <atom:link href="https://hueandlogic.com/api/rss" rel="self" type="application/rss+xml"/>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Nov 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 20:00:00 GMT</lastBuildDate>
     <managingEditor>Joseph Byram</managingEditor>
     <webMaster>Joseph Byram</webMaster>
     <spotify:show>https://open.spotify.com/show/4tAojNhlFgo8W8VDPyghL8</spotify:show>
     
+    <item>
+      <title>Shipping Complex Software with AI Without Context Drift: Gate, Steer, and Play the Build</title>
+      <description>Driftspire went through 26 gates in two weeks. The memory lived in the repo, not the chat. Here is the gate-and-steer harness behind it, what it really does, and how to set it up in your own project.</description>
+      <link>https://hueandlogic.com/articles/gate-steer-inline-render</link>
+      <guid isPermaLink="true">https://hueandlogic.com/articles/gate-steer-inline-render</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <category>AI</category>
+      <category>Software Engineering</category>
+      <category>Agentic AI</category>
+      <category>Game Development</category>
+    </item>
     <item>
       <title>Don't Clone It. Recreate How It Felt.</title>
       <description>I remade a 1997 sky-island strategy game as Driftspire, a free browser game. This is the method, including the parts I got wrong.</description>
