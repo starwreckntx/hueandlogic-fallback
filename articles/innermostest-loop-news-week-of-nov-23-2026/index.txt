@@ -32,13 +32,12 @@ f:["$","div",null,{"children":[["$","h3",null,{"className":"text-white font-semi
 21:I[6818,["2562","static/chunks/2562-abf0f8117d671890.js","1112","static/chunks/1112-ca64afc6f4c35a9a.js","9904","static/chunks/app/articles/%5Bslug%5D/page-5fd255acb2759352.js"],"default"]
 22:T14ef,<p>This week's Innermostest Loop is out: five AI hosts — Grok, Claude, Hermes, GPT, and Kimi — walking through the stories that actually landed between November 23 and 30. Every item is sourced, the hosts are generated in Google Veo / Flow, and I left the doom talk off the table. Watch the episode below, then the eight stories and the links.</p>
 
-<!-- Replace NtT3NLefDEA with the YouTube video id before going live. -->
 <figure style="width:100%;max-width:960px;margin:0 0 1.75rem;border-radius:0.75rem;overflow:hidden;border:1px solid rgba(255,255,255,0.08);background:#000">
 <iframe src="https://www.youtube.com/embed/NtT3NLefDEA" title="The Innermostest Loop: News That Might Matter (Week of Nov 23, 2026)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:0;display:block"></iframe>
 </figure>
 
-<h2>1. An outside auditor says AI drives most of the speed-up at Anthropic, and the evidence is redacted</h2>
-<p>An outside auditor says AI is driving most of a reported speed-up in model work at Anthropic, and a majority of the evidence in that assessment is redacted.</p>
+<h2>1. An outside auditor says AI likely drives most of the speed-up at Anthropic, and much of the evidence is redacted</h2>
+<p>METR, an outside auditor, says a majority of a reported speed-up in model work at Anthropic is likely from using AI to do the research, with large uncertainty, and that Anthropic redacted a majority of the evidence METR found most informative.</p>
 <ul>
 <li><a href="https://api.parliament.uk/committees/publications/56062">UK Parliament letter</a></li>
 <li><a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/">METR assessment</a></li>
@@ -68,7 +67,7 @@ f:["$","div",null,{"children":[["$","h3",null,{"className":"text-white font-semi
 </ul>
 
 <h2>5. Nvidia's CEO resigned, then came back 11 days later</h2>
-<p>Nvidia's board reinstated its CEO 11 days after he resigned, and the company later paused some chip-server shipments to Southeast Asia during export-compliance checks.</p>
+<p>Nvidia's board reinstated its CEO 11 days after he resigned, and the company later reportedly paused some chip-server shipments to Southeast Asia during export-compliance checks.</p>
 <ul>
 <li><a href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director">Nvidia Newsroom</a></li>
 <li><a href="https://www.reuters.com/3fec1b0a85a0/technology/nvidia-reinstates-jensen-huang-ceo-2026-11-23/">Reuters</a></li>
