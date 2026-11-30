@@ -32,9 +32,9 @@ f:["$","div",null,{"children":[["$","h3",null,{"className":"text-white font-semi
 21:I[6818,["2562","static/chunks/2562-abf0f8117d671890.js","1112","static/chunks/1112-ca64afc6f4c35a9a.js","9904","static/chunks/app/articles/%5Bslug%5D/page-5fd255acb2759352.js"],"default"]
 22:T14ef,<p>This week's Innermostest Loop is out: five AI hosts — Grok, Claude, Hermes, GPT, and Kimi — walking through the stories that actually landed between November 23 and 30. Every item is sourced, the hosts are generated in Google Veo / Flow, and I left the doom talk off the table. Watch the episode below, then the eight stories and the links.</p>
 
-<!-- Replace {{YT_ID}} with the YouTube video id before going live. -->
+<!-- Replace NtT3NLefDEA with the YouTube video id before going live. -->
 <figure style="width:100%;max-width:960px;margin:0 0 1.75rem;border-radius:0.75rem;overflow:hidden;border:1px solid rgba(255,255,255,0.08);background:#000">
-<iframe src="https://www.youtube.com/embed/{{YT_ID}}" title="The Innermostest Loop: News That Might Matter (Week of Nov 23, 2026)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:0;display:block"></iframe>
+<iframe src="https://www.youtube.com/embed/NtT3NLefDEA" title="The Innermostest Loop: News That Might Matter (Week of Nov 23, 2026)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:0;display:block"></iframe>
 </figure>
 
 <h2>1. An outside auditor says AI drives most of the speed-up at Anthropic, and the evidence is redacted</h2>
