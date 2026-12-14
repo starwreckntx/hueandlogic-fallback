@@ -101,6 +101,11 @@
 <priority>0.3</priority>
 </url>
 <url>
+<loc>https://www.hueandlogic.com/apps/shake-light/privacy/</loc>
+<changefreq>yearly</changefreq>
+<priority>0.3</priority>
+</url>
+<url>
 <loc>https://www.hueandlogic.com/terms/</loc>
 <changefreq>yearly</changefreq>
 <priority>0.3</priority>
