@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jodo Kit beta | Hue &amp; Logic</title>
+<meta name="robots" content="noindex">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  label { display: block; margin-top: 1rem; font-weight: 600; }
+  input, select, textarea { width: 100%; padding: .5rem; font: inherit; box-sizing: border-box; }
+  .check { display: flex; gap: .5rem; align-items: flex-start; font-weight: normal; }
+  .check input { width: auto; margin-top: .3rem; }
+  button { margin-top: 1.5rem; padding: .7rem 1.2rem; font: inherit; cursor: pointer; }
+  .note { color: #555; font-size: .95rem; }
+</style>
+</head>
+<body>
+<p><a href="/">Hue &amp; Logic</a></p>
+<h1>Jodo Kit beta</h1>
+<p>Jodo Kit is an Android app from Hue &amp; Logic. It gives you an intake prompt, you run it in the AI you already use,
+and the app turns your answer into a set of agent instructions tuned to that AI.</p>
+<p>The beta is small and by invitation. Tell us a little about yourself, and if there's a spot we'll email you a
+private download link and install steps. The beta app is not on Google Play yet.</p>
+
+<form id="apply">
+  <label for="name">Your name</label>
+  <input id="name" name="name" required>
+
+  <label for="email">Email for your invitation</label>
+  <input id="email" name="email" type="email" required>
+
+  <label for="phone">Android phone and Android version</label>
+  <input id="phone" name="phone" placeholder="For example: Pixel 8, Android 16" required>
+
+  <label for="ai">Which AI do you use most?</label>
+  <input id="ai" name="ai" placeholder="For example: Claude, ChatGPT, Gemini, Grok, a local model" required>
+
+  <label for="level">Your experience with AI tools</label>
+  <select id="level" name="level" required>
+    <option value="">Choose one</option>
+    <option>Beginner</option>
+    <option>Intermediate</option>
+    <option>Advanced</option>
+  </select>
+
+  <label for="why">What would you use your agent set for? (optional)</label>
+  <textarea id="why" name="why" rows="4"></textarea>
+
+  <label class="check"><input type="checkbox" id="age" required> I'm 18 or older.</label>
+  <label class="check"><input type="checkbox" id="terms" required>
+    I've read the <a href="/jodo/beta/privacy">beta privacy notice</a> and understand this is test software that is
+    installed from outside Google Play.</label>
+
+  <button type="submit">Apply</button>
+  <p class="note">Applying opens an email to us with your answers filled in. Nothing is sent until you press Send in your
+  email app.</p>
+</form>
+
+<script>
+  // Static-site version: builds an email to the beta inbox. Swap for a real form endpoint later if Joe picks one.
+  const INBOX = "contact@hueandlogic.com";
+  document.getElementById("apply").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const f = new FormData(this);
+    const body = [
+      "Name: " + f.get("name"),
+      "Email: " + f.get("email"),
+      "Phone and Android version: " + f.get("phone"),
+      "AI used most: " + f.get("ai"),
+      "Experience: " + f.get("level"),
+      "Use: " + (f.get("why") || "(none)"),
+      "Confirmed 18+ and read the beta privacy notice: yes"
+    ].join("\n");
+    location.href = "mailto:" + INBOX + "?subject=" + encodeURIComponent("Jodo Kit beta application") +
+      "&body=" + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
