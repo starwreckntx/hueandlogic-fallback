@@ -96,7 +96,7 @@
   function pitch() {
     if (card || document.querySelector('[role=dialog]') || /^\/(contact|privacy|terms|agent|handshake)(\/|$)/.test(location.pathname)) return;
     try { if (sessionStorage.getItem('arc-pitch')) return; sessionStorage.setItem('arc-pitch', '1'); } catch (e) { return; }
-    tell('Real quick, I gotta tell you about Jodo. Imagine if everything your business runs on stood on an island, and the minute one of them drifts, it leans.', [['Show me', function () { location.href = '/jodo/'; }, true], ['Not now', shut]]);
+    tell('Real quick, I gotta tell you about Jodo. Imagine all your infrastructure and services, physical and virtual, managed locally, with the true state of every system in front of you. You walk in, and start your business on your own, with this as your anchor.', [['Show me', function () { location.href = '/jodo/'; }, true], ['Not now', shut]]);
   }
   setTimeout(pitch, 7000);
   if (document.readyState === 'complete') arrive(); else addEventListener('load', arrive);

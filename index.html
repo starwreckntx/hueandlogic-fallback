@@ -40,7 +40,7 @@ h1{font-weight:300;font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing
 #arc button{height:48px;padding:0 20px;border-radius:24px;border:1px solid #39d5c0;background:rgba(11,16,15,.72);color:#6fe6d5;font:600 15px/1 system-ui,-apple-system,sans-serif;cursor:pointer}#arc button:hover{background:#39d5c0;color:#0b100f}
 .talking h1{display:none}
 .beat{animation:beat .5s ease-out}@keyframes beat{from{opacity:0}}
-@media(max-width:760px){.beat:nth-child(3){display:none}}@media(prefers-reduced-motion:reduce){.beat{animation:none}}
+@media(max-width:760px){.beat{font-size:.95em}}@media(prefers-reduced-motion:reduce){.beat{animation:none}}
 #wash{position:fixed;inset:0;z-index:90;opacity:0;pointer-events:none;transition:opacity .4s ease-in}#wash.on{opacity:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:760px){.scene #panel{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 56px)}h1{font-size:25px}.small{padding:0 14px}}

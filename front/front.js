@@ -65,7 +65,7 @@
     else button(words, true, go);
   }
   // ARC speaks first, once a visit: a word about Jodo. It is written here, so nothing is sent and nobody waits.
-  var PITCH = ['Real quick, I gotta tell you about Jodo.', 'Imagine if everything your business runs on stood on an island, and the minute one of them drifts, it leans.', 'And nothing gets changed without your two keys.'];
+  var PITCH = ['Real quick, I gotta tell you about Jodo.', 'Imagine all your infrastructure and services, physical and virtual, managed locally, with the true state of every system in front of you.', 'You walk in, and you start your business on your own, with this as your anchor.'];
   function pitched() { try { if (sessionStorage.getItem('arc-pitch')) return true; sessionStorage.setItem('arc-pitch', '1'); } catch (e) {} return false; }
   var beats = [];
   function hush() { beats.forEach(clearTimeout); beats = []; }
