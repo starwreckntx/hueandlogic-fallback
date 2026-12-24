@@ -2,14 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="Walk a small painted island and see how Jodo shows it when something in a business drifts. A demo with made-up examples.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.hueandlogic.com; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Walk a small painted island and see how Jodo shows it when something in a business drifts. A demo with made-up examples and a gallery of works by Joseph Byram.">
   <meta name="theme-color" content="#23262b">
   <link rel="icon" href="data:,">
-  <title>Jodo by Hue &amp; Logic</title>
-  <script type="module" crossorigin src="./assets/index-CJlEB9SW.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-qQt5u9gY.css">
+  <title>Jodo: see when your business drifts | Hue &amp; Logic</title>
+  <link rel="canonical" href="https://www.hueandlogic.com/jodo/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hue &amp; Logic Creative Labs">
+  <meta property="og:url" content="https://www.hueandlogic.com/jodo/">
+  <meta property="og:title" content="Jodo: see when your business drifts | Hue &amp; Logic">
+  <meta property="og:description" content="Walk a small painted island and see how Jodo shows it when something in a business drifts. A demo with made-up examples and a gallery of works by Joseph Byram.">
+  <meta property="og:image" content="https://www.hueandlogic.com/jodo/look/card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A painted island: a ledger board with a robed figure beside it, and example systems on stone pads.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jodo: see when your business drifts | Hue &amp; Logic">
+  <meta name="twitter:description" content="Walk a small painted island and see how Jodo shows it when something in a business drifts. A demo with made-up examples and a gallery of works by Joseph Byram.">
+  <meta name="twitter:image" content="https://www.hueandlogic.com/jodo/look/card.jpg">
+  <script type="module" crossorigin src="./assets/index-CcAzreVY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C4kwiFwE.css">
 </head>
 <body>
   <canvas id="view" tabindex="0" role="img" aria-label="The island. Drag to look round, use the arrow keys to walk, or open the list of what is here."></canvas>
@@ -31,11 +46,28 @@
           <button id="enter" class="primary" type="button" disabled>Painting the island</button>
           <button id="intro-vr" type="button" data-act="vr" hidden>Enter VR</button>
         </div>
-        <p class="small">Every system here is a made-up example. Nothing on this page connects to anything.</p>
+        <p class="small">Every system here is a made-up example. Only ARC, the helper, uses an outside service, and only when you send it a message.</p>
       </div>
     </section>
     <div id="label" role="status" hidden></div>
     <section id="panel" aria-label="What happens here" aria-live="polite" hidden></section>
+    <section id="arc" role="dialog" aria-labelledby="arc-title" tabindex="-1" hidden>
+      <header><h2 id="arc-title">ARC</h2><button type="button" data-act="arc-close">Close</button></header>
+      <p id="arc-about"><span id="arc-notice"></span> <a href="/privacy/" target="_blank" rel="noopener">Privacy</a></p>
+      <div id="arc-log" role="log" aria-live="polite" aria-label="Conversation with ARC" tabindex="0"></div>
+      <p id="arc-wait" role="status" hidden>ARC is thinking.</p>
+      <div id="arc-write">
+        <label for="arc-input">Your message</label>
+        <div id="arc-line">
+          <textarea id="arc-input" rows="2" enterkeyhint="send" autocomplete="off" placeholder="Ask about this place"></textarea>
+          <button id="arc-send" class="primary" type="button" data-act="arc-send" aria-label="Send to ARC" disabled>Send</button>
+          <button id="arc-stop" class="primary" type="button" data-act="arc-stop" hidden>Stop</button>
+        </div>
+        <button id="arc-own" type="button" hidden>Read the built-in answer, send nothing</button>
+        <span id="arc-left" aria-live="polite"></span>
+      </div>
+      <div id="arc-go"><span id="arc-go-name">Take me to</span><div id="arc-places" class="row" role="group" aria-labelledby="arc-go-name"></div></div>
+    </section>
     <button id="vr" type="button" data-act="vr" hidden>Enter VR</button>
   </main>
 
