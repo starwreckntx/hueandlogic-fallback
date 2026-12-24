@@ -5,7 +5,7 @@
     { key: 'hue', label: 'HUE', tagline: 'Creative work', href: '/hue', color: 0xff8a3d, back: 0xd6336c, kind: 0, wide: [-6.35, 0, -.5, .5], tall: [-2.7, 0, -1, .16] },
     { key: 'logic', label: 'LOGIC', tagline: 'Engineering & AI', href: '/logic', color: 0x39d5c0, back: 0x1b4f4a, kind: 1, wide: [-3.2, 0, -1.8, .24], tall: [2.7, 0, -1, -.16] },
     { key: 'website', label: 'WEBSITE', tagline: 'Services & contact', href: '/home/', color: 0xf0c465, back: 0x4a3010, kind: 2, wide: [0, 0, -2.4, 0], tall: [0, 5.05, -1.4, 0] },
-    { key: 'intel', label: 'INTEL', tagline: 'Live display room', href: '/jodo/?go=intel', color: 0xa78bfa, back: 0x2f2466, kind: 1, wide: [3.2, 0, -1.8, -.24], tall: [-2.7, 5.05, -1, .16] },
+    { key: 'intel', label: 'INTEL', tagline: 'Read, watch, listen', href: '/jodo/?go=intel', color: 0xa78bfa, back: 0x2f2466, kind: 1, wide: [3.2, 0, -1.8, -.24], tall: [-2.7, 5.05, -1, .16] },
     { key: 'llms', label: 'LLMs', tagline: 'For AI models', href: '/agent', color: 0x7ee787, back: 0x0c3a1c, kind: 3, wide: [6.35, 0, -.5, -.5], tall: [2.7, 5.05, -1, -.16] }
   ];
 

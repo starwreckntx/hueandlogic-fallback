@@ -72,6 +72,13 @@
   // A film or another sound on the page comes first.
   document.addEventListener('play', function (event) { var el = event.target; if (el !== song && el && el.nodeName && (el.nodeName === 'AUDIO' || (el.nodeName === 'VIDEO' && !el.muted))) stop(); }, true);
   window.addEventListener('pagehide', function () { if (song.src) write('sessionStorage', SPOT, JSON.stringify({ i: at, t: song.currentTime })); });
+  // The rooms on the island use the same player, so there is only ever one song at a time.
+  window.hlPlayer = {
+    songs: SONGS,
+    play: function (i) { forget(); if (SONGS[i] && i !== at) { at = i; start = 0; load(); } write('localStorage', KEY, 'on'); Promise.resolve(play()).catch(show); },
+    stop: function () { forget(); stop(); },
+    state: function () { return { i: at, name: SONGS[at].name, playing: !song.paused && !song.ended, time: song.currentTime || 0, duration: song.duration || 0 }; }
+  };
   function mount() {
     document.head.appendChild(css); document.body.appendChild(box); show();
     // ARC can lead a visitor to the right place, on every page that has ARC.

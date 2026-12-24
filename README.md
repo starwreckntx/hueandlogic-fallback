@@ -187,3 +187,14 @@ GitHub Pages project URL (subpath) is obsolete after this cutover; use the custo
   ARC only writes words; this file decides where they may lead, from a fixed list. Loaded by `music/player.js`.
 - `videos/battle-for-purpbox.mp4` was missing from this copy; the article plays it now.
 - Rollback: revert this commit.
+
+## 2026-12-24 (evening): Intel is a hub with four rooms, and Jodo's new message
+
+- `/jodo/?go=intel` opens a lobby with four doors: `?go=library`, `?go=video`, `?go=music`, `?go=art`. The earlier display is `?go=live`.
+- Library: the articles from `/api/articles`, read in the room. ARC is sent the question and the public titles only when a
+  visitor presses Ask. The health pieces are left out of that message. Without ARC the page looks for shared words.
+- Video: ten films in `videos/` with sound, posters in `videos/posters/`. Music: `window.hlPlayer` in `music/player.js`;
+  the bars come from `music/levels/`, measured from the songs.
+- Art: prices come from `jodo/gallery/catalog.json`. Buying is one switch, `SHOP_OPEN` in the island's `rooms.ts`. It is off
+  while the shop has a password and no payment provider; until then the button asks by the contact page.
+- Rollback: tag `before-hub`.
