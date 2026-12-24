@@ -64,9 +64,26 @@
     if (hlGuide.wants(asked)) { button('Taking you there', true, go); button('Stay here', false, clear); timer = setTimeout(go, 3200); }
     else button(words, true, go);
   }
+  // ARC speaks first, once a visit: a word about Jodo. It is written here, so nothing is sent and nobody waits.
+  var PITCH = ['Real quick, I gotta tell you about Jodo.', 'Imagine if everything your business runs on stood on an island, and the minute one of them drifts, it leans.', 'And nothing gets changed without your two keys.'];
+  function pitched() { try { if (sessionStorage.getItem('arc-pitch')) return true; sessionStorage.setItem('arc-pitch', '1'); } catch (e) {} return false; }
+  var beats = [];
+  function hush() { beats.forEach(clearTimeout); beats = []; }
+  function pitch() {
+    if (busy || leaving || told.length || input.value || pitched()) return;
+    clear(); says.textContent = ''; body.classList.add('talking'); state.held = true; show('intel'); state.pitch = true;
+    PITCH.forEach(function (line, i) { beats.push(setTimeout(function () { var s = document.createElement('span'); s.className = 'beat'; s.textContent = (i ? ' ' : '') + line; says.appendChild(s); }, calm ? 0 : i * 1500)); });
+    beats.push(setTimeout(function () {
+      button('Show me', true, function () { through('intel', '/jodo/'); });
+      button('Not now', false, function () { clear(); says.textContent = ''; body.classList.remove('talking'); input.focus({ preventScroll: true }); });
+    }, calm ? 0 : 1500));
+    // If they ask about it next, ARC knows what it just said.
+    told = [{ role: 'user', content: 'I just walked in.' }, { role: 'assistant', content: PITCH.join(' ') + ' It is in testing. The demo is at https://www.hueandlogic.com/jodo/' }];
+  }
+  setTimeout(pitch, 2800);
   form.addEventListener('submit', function (e) {
     e.preventDefault(); var text = input.value.trim(); if (!text || busy) return;
-    busy = true; clear(); says.textContent = 'ARC is thinking.'; body.classList.add('talking'); if (engine) engine.arc('thinking', null);
+    hush(); busy = true; clear(); says.textContent = 'ARC is thinking.'; body.classList.add('talking'); if (engine) engine.arc('thinking', null);
     var stop = new AbortController(), late = setTimeout(function () { stop.abort(); }, 25000);
     var list = told.concat([{ role: 'user', content: text.slice(0, 2000) }]);
     fetch('https://api.hueandlogic.com/api/arc/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: list }), signal: stop.signal, cache: 'no-store', credentials: 'omit', redirect: 'error' })

@@ -28,7 +28,7 @@
   if (location.pathname === '/' || /^\/jodo(\/|$)/.test(location.pathname)) return; // Those two have their own ARC.
 
   var css = document.createElement('style');
-  css.textContent = '#arc-guide{position:fixed;z-index:120;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);width:min(520px,calc(100vw - 24px));display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px;border-radius:16px;background:#0b100f;border:1px solid #39d5c0;color:#ece7dd;font:500 15px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.6)}#arc-guide p{flex:1 1 190px;margin:0}#arc-guide button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(236,231,221,.4);background:transparent;color:#ece7dd;font:600 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer}#arc-guide button.main{background:#39d5c0;border-color:#39d5c0;color:#0b100f}#arc-guide button:focus-visible{outline:3px solid #ece7dd;outline-offset:2px}' +
+  css.textContent = '#arc-guide{position:fixed;z-index:120;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);width:min(520px,calc(100vw - 24px));display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px;border-radius:16px;background:#0b100f;border:1px solid #39d5c0;color:#ece7dd;font:500 15px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.6)}#arc-guide p{flex:1 1 190px;margin:0}@media(max-width:600px){#arc-guide p{flex-basis:100%}}#arc-guide button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(236,231,221,.4);background:transparent;color:#ece7dd;font:600 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer}#arc-guide button.main{background:#39d5c0;border-color:#39d5c0;color:#0b100f}#arc-guide button:focus-visible{outline:3px solid #ece7dd;outline-offset:2px}' +
     '#arc-light{position:absolute;z-index:110;pointer-events:none;border-radius:18px;box-shadow:0 0 0 3px #39d5c0,0 0 44px 8px rgba(57,213,192,.55),0 0 0 200vmax rgba(4,7,7,.66);opacity:0;transition:opacity ' + (calm ? '0s' : '.5s') + '}#arc-light.on{opacity:1}@media print{#arc-guide,#arc-light{display:none}}';
   var card, timer = 0, light;
   function shut() { clearTimeout(timer); if (card) card.remove(); card = null; }
@@ -92,5 +92,12 @@
     if (!trip || Date.now() - trip.at > 60000 || !here(trip.path)) return;
     setTimeout(function () { var f = best(trip.asked), lit = f && spotlight(f); tell(lit ? 'ARC brought you here and lit up "' + lit + '".' : 'ARC brought you here.', [['Back to the doors', function () { location.href = '/'; }], ['Close', shut]]); }, 1200);
   }
+  // Someone who came in by another page than the doors hears about Jodo there, once a visit. Not where they came to write or to read terms.
+  function pitch() {
+    if (card || document.querySelector('[role=dialog]') || /^\/(contact|privacy|terms|agent|handshake)(\/|$)/.test(location.pathname)) return;
+    try { if (sessionStorage.getItem('arc-pitch')) return; sessionStorage.setItem('arc-pitch', '1'); } catch (e) { return; }
+    tell('Real quick, I gotta tell you about Jodo. Imagine if everything your business runs on stood on an island, and the minute one of them drifts, it leans.', [['Show me', function () { location.href = '/jodo/'; }, true], ['Not now', shut]]);
+  }
+  setTimeout(pitch, 7000);
   if (document.readyState === 'complete') arrive(); else addEventListener('load', arrive);
 })();

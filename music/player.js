@@ -21,19 +21,26 @@
   var css = document.createElement('style');
   css.textContent = '#hl-music{position:fixed;right:16px;bottom:16px;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:35;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}#hl-music>*{pointer-events:auto}' +
     '#hl-music .door{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:#6fd9e4;color:#101520;font:700 15px/1.2 system-ui,-apple-system,sans-serif;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.45)}#hl-music .door:hover{background:#9be8f0}#hl-music .door:focus-visible{outline:3px solid #f4efe4;outline-offset:3px}' +
+    '#hl-music .back{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 18px;border-radius:22px;background:#f1e9da;color:#101520;font:700 15px/1.2 system-ui,-apple-system,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.45)}#hl-music .back:hover{background:#fff}#hl-music .back:focus-visible{outline:3px solid #6fd9e4;outline-offset:3px}' +
     '#hl-music button{display:flex;align-items:center;gap:10px;min-height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1px solid rgba(111,217,228,.45);background:rgba(16,21,32,.88);color:#f4efe4;font:500 14px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer}' +
     '#hl-music button:hover{border-color:#6fd9e4}#hl-music button:focus-visible{outline:3px solid #6fd9e4;outline-offset:3px}' +
     '#hl-music .bars{display:flex;align-items:flex-end;gap:3px;height:16px}#hl-music i{display:block;width:3px;height:5px;background:#6fd9e4;border-radius:1px}' +
     '#hl-music.on i{animation:hlm 1.1s ease-in-out infinite alternate}#hl-music.on i:nth-child(2){animation-delay:-.5s}#hl-music.on i:nth-child(3){animation-delay:-.8s}' +
     '@keyframes hlm{from{height:4px}to{height:16px}}@media(prefers-reduced-motion:reduce){#hl-music.on i{animation:none;height:12px}}' +
-    (/^\/jodo(\/|$)/.test(location.pathname) ? '@media(max-width:600px){#hl-music{left:auto;bottom:auto;right:12px;top:max(12px,env(safe-area-inset-top))}}@media(min-width:601px){#hl-music{left:260px;right:auto;bottom:auto;top:12px}}' : /^\/enter(\/|$)/.test(location.pathname) ? '#hl-music{z-index:65}@media(min-width:601px){#hl-music{bottom:64px}}' : /^\/logic\/library(\/|$)/.test(location.pathname) ? '#hl-music{z-index:65;bottom:84px}@media(max-width:600px){#hl-music{bottom:auto;top:132px}body:has([role=dialog]) #hl-music{display:none}}' : '') +
-    '@media(max-width:600px){#hl-music{flex-direction:row;align-items:center}#hl-music .door{padding:0 14px}#hl-music .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#hl-music button{padding:0 13px}}@media print{#hl-music{display:none}}[role=dialog][aria-label="ARC chat"] h2{font-size:17px;line-height:1.3;background:none;color:#fff;-webkit-text-fill-color:#fff}';
+    (/^\/jodo(\/|$)/.test(location.pathname) ? '@media(max-width:600px){#hl-music{left:auto;bottom:auto;right:12px;top:max(12px,env(safe-area-inset-top))}}@media(min-width:601px){#hl-music{left:260px;right:auto;bottom:auto;top:12px;flex-direction:row}}' : /^\/enter(\/|$)/.test(location.pathname) ? '#hl-music{z-index:65}@media(min-width:601px){#hl-music{bottom:64px}}' : /^\/logic\/library(\/|$)/.test(location.pathname) ? '#hl-music{z-index:65;bottom:84px}@media(max-width:600px){#hl-music{bottom:auto;top:132px}body:has([role=dialog]) #hl-music{display:none}}' : '') +
+    '@media(max-width:600px){#hl-music{flex-direction:row;align-items:center}#hl-music .door,#hl-music .back{padding:0 12px}#hl-music .door .far{display:none}#hl-music .near{display:inline-block}#hl-music .near::first-letter{text-transform:uppercase}#hl-music .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#hl-music button{padding:0 13px}}@media print{#hl-music{display:none}}@media(max-width:760px){html,body{overflow-x:clip}main pre,main table{display:block;max-width:100%;overflow-x:auto}main code,main p,main li,main a{overflow-wrap:anywhere}}[role=dialog][aria-label="ARC chat"] h2{font-size:17px;line-height:1.3;background:none;color:#fff;-webkit-text-fill-color:#fff}';
   // The island is one press away from every page but the doors, and says so when the visitor wears a headset.
   if (location.pathname !== '/' && !/^\/jodo(\/|$)/.test(location.pathname)) {
     var door = document.createElement('a');
-    door.href = '/jodo/'; door.className = 'door'; door.textContent = 'Walk my island';
+    door.href = '/jodo/'; door.className = 'door'; door.innerHTML = '<span class="far">Walk my&nbsp;</span><span class="near">island</span>'; door.setAttribute('aria-label', 'Walk my island');
     box.insertBefore(door, box.firstChild);
-    try { if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then(function (yes) { if (yes) door.textContent = 'Enter my island in VR'; }, function () {}); } catch (e) {}
+    try { if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then(function (yes) { if (yes) { door.textContent = 'Enter my island in VR'; door.setAttribute('aria-label', 'Enter my island in VR'); } }, function () {}); } catch (e) {}
+  }
+  // And the way back to the five doors, in the same place on every page but the doors.
+  if (location.pathname !== '/') {
+    var back = document.createElement('a');
+    back.href = '/'; back.className = 'back'; back.innerHTML = '<span aria-hidden="true">\u2190</span> Doors'; back.setAttribute('aria-label', 'Back to the doors');
+    box.insertBefore(back, box.firstChild);
   }
   var button = box.querySelector('button'), say = box.querySelector('.say');
   function show() {
