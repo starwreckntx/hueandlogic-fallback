@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Walk a small painted island and see how Jodo shows it when something in a business drifts. A demo with made-up examples.">
+  <meta name="theme-color" content="#23262b">
+  <link rel="icon" href="data:,">
+  <title>Jodo by Hue &amp; Logic</title>
+  <script type="module" crossorigin src="./assets/index-CJlEB9SW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-qQt5u9gY.css">
+</head>
+<body>
+  <canvas id="view" tabindex="0" role="img" aria-label="The island. Drag to look round, use the arrow keys to walk, or open the list of what is here."></canvas>
+  <div id="dim" aria-hidden="true"></div>
+
+  <header id="brand" hidden>
+    <svg viewBox="-54 -54 108 108" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><path d="M0-48 41.6-24V24L0 48-41.6 24V-24Z"/><path d="M0-26 22.5-13V13L0 26-22.5 13V-13Z"/><path d="M0-48V-26M41.6-24 22.5-13M41.6 24 22.5 13M0 48V26M-41.6 24-22.5 13M-41.6-24-22.5-13M0 0V26M0 0-22.5-13M0 0 22.5-13"/></g></svg>
+    <p><b>Jodo</b> by Hue &amp; Logic</p>
+  </header>
+
+  <main>
+    <section id="intro" aria-labelledby="title">
+      <img src="look/logo.webp" width="1365" height="768" alt="">
+      <div>
+        <h1 id="title">Jodo</h1>
+        <p class="by">by Hue &amp; Logic</p>
+        <p>A small island where the things your business runs on stand in the open, so you can see when one of them drifts.</p>
+        <div class="row">
+          <button id="enter" class="primary" type="button" disabled>Painting the island</button>
+          <button id="intro-vr" type="button" data-act="vr" hidden>Enter VR</button>
+        </div>
+        <p class="small">Every system here is a made-up example. Nothing on this page connects to anything.</p>
+      </div>
+    </section>
+    <div id="label" role="status" hidden></div>
+    <section id="panel" aria-label="What happens here" aria-live="polite" hidden></section>
+    <button id="vr" type="button" data-act="vr" hidden>Enter VR</button>
+  </main>
+
+  <dialog id="list" aria-labelledby="list-title">
+    <h2 id="list-title">What is on the island</h2>
+    <ul id="things"></ul>
+    <p class="small">Drag to look. Walk with W A S D or the arrow keys, or choose a spot to go there. The sky, the field and the trees are from Joseph Byram's painting "Winds of Change".</p>
+    <button class="primary" type="button" data-act="close-list">Close</button>
+  </dialog>
+  <noscript><p class="nojs">Jodo by Hue &amp; Logic is a small painted island that shows when something in a business drifts. It needs JavaScript to draw.</p></noscript>
+</body>
+</html>
