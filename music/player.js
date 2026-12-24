@@ -27,9 +27,9 @@
     '#hl-music.on i{animation:hlm 1.1s ease-in-out infinite alternate}#hl-music.on i:nth-child(2){animation-delay:-.5s}#hl-music.on i:nth-child(3){animation-delay:-.8s}' +
     '@keyframes hlm{from{height:4px}to{height:16px}}@media(prefers-reduced-motion:reduce){#hl-music.on i{animation:none;height:12px}}' +
     (/^\/jodo(\/|$)/.test(location.pathname) ? '@media(max-width:600px){#hl-music{left:auto;bottom:auto;right:12px;top:max(12px,env(safe-area-inset-top))}}@media(min-width:601px){#hl-music{left:260px;right:auto;bottom:auto;top:12px}}' : /^\/enter(\/|$)/.test(location.pathname) ? '#hl-music{z-index:65}@media(min-width:601px){#hl-music{bottom:64px}}' : /^\/logic\/library(\/|$)/.test(location.pathname) ? '#hl-music{z-index:65;bottom:84px}@media(max-width:600px){#hl-music{bottom:auto;top:132px}body:has([role=dialog]) #hl-music{display:none}}' : '') +
-    '@media(max-width:600px){#hl-music{flex-direction:row;align-items:center}#hl-music .door{padding:0 14px}#hl-music .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#hl-music button{padding:0 13px}}@media print{#hl-music{display:none}}';
-  // The island is one press away from every page, and says so when the visitor wears a headset.
-  if (!/^\/jodo(\/|$)/.test(location.pathname)) {
+    '@media(max-width:600px){#hl-music{flex-direction:row;align-items:center}#hl-music .door{padding:0 14px}#hl-music .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#hl-music button{padding:0 13px}}@media print{#hl-music{display:none}}[role=dialog][aria-label="ARC chat"] h2{font-size:17px;line-height:1.3;background:none;color:#fff;-webkit-text-fill-color:#fff}';
+  // The island is one press away from every page but the doors, and says so when the visitor wears a headset.
+  if (location.pathname !== '/' && !/^\/jodo(\/|$)/.test(location.pathname)) {
     var door = document.createElement('a');
     door.href = '/jodo/'; door.className = 'door'; door.textContent = 'Walk my island';
     box.insertBefore(door, box.firstChild);
@@ -67,6 +67,8 @@
   window.addEventListener('pagehide', function () { if (song.src) write('sessionStorage', SPOT, JSON.stringify({ i: at, t: song.currentTime })); });
   function mount() {
     document.head.appendChild(css); document.body.appendChild(box); show();
+    // ARC can lead a visitor to the right place, on every page that has ARC.
+    if (!window.hlGuide && !/^\/jodo(\/|$)/.test(location.pathname)) { var guide = document.createElement('script'); guide.src = '/arc/guide.js'; document.head.appendChild(guide); }
     // The site redraws its own page once it wakes up. If the button goes with it, put it back.
     new MutationObserver(function () { if (!box.isConnected) document.body.appendChild(box); }).observe(document.body, { childList: true });
     if (off) return;

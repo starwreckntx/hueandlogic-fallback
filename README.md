@@ -174,3 +174,16 @@ From the site repo at the commit above:
    `.nojekyll` and this file.
 
 GitHub Pages project URL (subpath) is obsolete after this cutover; use the custom domain.
+
+## 2026-12-24: five doors are the front page, and ARC guides again
+
+- `/` is the doors scene from `/enter` with two more doors (WEBSITE, LLMs): `index.html`, `front/front.js`, and
+  `front/scene.js`, a patched copy of chunk 3106. Three.js is the existing chunk. No WebGL: the same doors as plain links.
+- The business homepage moved to `/home/` unchanged. `/?home` leads there. `/enter/` keeps the shed and the gallery;
+  `/enter/?view=doors` leads to `/`.
+- `index.txt`, `home/index.txt` and `enter/index.txt` are stubs with a build name that matches no page, so the guard
+  makes Next load the real page.
+- `arc/guide.js`: ARC can take a visitor to a page and light up a section again, as it could before 3cdc34a (Nov 12).
+  ARC only writes words; this file decides where they may lead, from a fixed list. Loaded by `music/player.js`.
+- `videos/battle-for-purpbox.mp4` was missing from this copy; the article plays it now.
+- Rollback: revert this commit.

@@ -24,6 +24,14 @@ agent-first business. Humans get the spectrum; agents get the spec.
   incident response and fractional security for small businesses; network engineering (CCNA) &
   red-team background, sovereign deployments.
 
+## Where things are
+
+- [Website](https://www.hueandlogic.com/home/): services, starting prices and contact, written for people.
+- [Hue](https://www.hueandlogic.com/hue): painting, airbrush, film and brand work.
+- [Logic](https://www.hueandlogic.com/logic): engineering and AI systems, with the article library.
+- [Jodo](https://www.hueandlogic.com/jodo/): a 3D demo with a gallery and the Intel display room. In testing, not for sale.
+- [Articles, JSON](https://www.hueandlogic.com/api/articles) and [RSS](https://www.hueandlogic.com/api/rss).
+
 ## Engagement (the Forge)
 
 - Brief → Forge → Synthesize → Ship. Governed iteration; every version recorded and
