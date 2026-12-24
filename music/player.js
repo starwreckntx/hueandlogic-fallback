@@ -5,7 +5,7 @@
 (function () {
   if (window.__hlMusic || window.top !== window) return;
   window.__hlMusic = true;
-  var SONGS = [{"name": "The Math Never Aligns", "file": "/music/the-math-never-aligns.mp3"}, {"name": "Quietly Coming Apart", "file": "/music/quietly-coming-apart.mp3"}, {"name": "Morning at the Workbench", "file": "/music/morning-at-the-workbench.mp3"}];
+  var SONGS = [{"name": "Morning at the Workbench", "file": "/music/morning-at-the-workbench.mp3"}, {"name": "Quietly Coming Apart", "file": "/music/quietly-coming-apart.mp3"}, {"name": "Locked in the Garden", "file": "/music/locked-in-the-garden.mp3"}, {"name": "AM Dashboard", "file": "/music/am-dashboard.mp3"}, {"name": "Candy Paint Hours", "file": "/music/candy-paint-hours.mp3"}, {"name": "Lobbying the Levers", "file": "/music/lobbying-the-levers.mp3"}, {"name": "The Late Shift in H-Town", "file": "/music/the-late-shift-in-h-town.mp3"}, {"name": "The Red Hoodie", "file": "/music/the-red-hoodie.mp3"}, {"name": "Slab Pressure", "file": "/music/slab-pressure.mp3"}];
   var LOUD = 0.9, KEY = 'hl-music', SPOT = 'hl-music-spot';
   function read(store, key) { try { return window[store].getItem(key); } catch (e) { return null; } }
   function write(store, key, value) { try { window[store].setItem(key, value); } catch (e) {} }
