@@ -25,7 +25,7 @@
     '#hl-music .bars{display:flex;align-items:flex-end;gap:3px;height:16px}#hl-music i{display:block;width:3px;height:5px;background:#6fd9e4;border-radius:1px}' +
     '#hl-music.on i{animation:hlm 1.1s ease-in-out infinite alternate}#hl-music.on i:nth-child(2){animation-delay:-.5s}#hl-music.on i:nth-child(3){animation-delay:-.8s}' +
     '@keyframes hlm{from{height:4px}to{height:16px}}@media(prefers-reduced-motion:reduce){#hl-music.on i{animation:none;height:12px}}' +
-    (/^\/jodo(\/|$)/.test(location.pathname) ? '@media(max-width:600px){#hl-music{left:auto;bottom:auto;right:12px;top:max(12px,env(safe-area-inset-top))}}' : '') +
+    (/^\/jodo(\/|$)/.test(location.pathname) ? '@media(max-width:600px){#hl-music{left:auto;bottom:auto;right:12px;top:max(12px,env(safe-area-inset-top))}}@media(min-width:601px){#hl-music{left:260px;bottom:auto;top:12px}}' : '') +
     '@media(max-width:600px){#hl-music .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#hl-music button{padding:0 13px}}@media print{#hl-music{display:none}}';
   var button = box.firstChild, say = box.querySelector('.say');
   function show() {
