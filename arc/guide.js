@@ -9,14 +9,17 @@
     '/logic': ['Logic', 'logic'], '/logic/assessment': ['the AI assessment', 'logic'], '/logic/library': ['the library', 'logic'], '/articles': ['Articles', 'website'], '/articles/swarm-response-sop': ['the article', 'logic'], '/research': ['Research', 'logic'], '/irp-core': ['the IRP page', 'logic'],
     '/jodo/?go=intel': ['Intel', 'intel'], '/jodo/': ['Jodo', 'intel'], '/jodo/beta/': ['the Jodo beta', 'intel'], '/agent': ['the LLMs door', 'llms'], '/llms.txt': ['llms.txt', 'llms'], '/privacy': ['Privacy', 'website'], '/terms': ['Terms', 'website']
   };
+  var NAMES = [[/\bcontact (page|form)\b/i, '/contact'], [/\bHUE\b/, '/hue'], [/\b(logic|article) library\b/i, '/logic/library'], [/\bLOGIC\b/, '/logic'], [/\bSENTINEL\b/, '/sentinel'], [/\bINTEL\b/, '/jodo/?go=intel'], [/\bSYNTHESIS\b/, '/synthesis'], [/\bJodo\b/, '/jodo/'], [/\bservices page\b/i, '/services'], [/\bresearch page\b/i, '/research'], [/\babout page\b/i, '/about'], [/\bprojects page\b/i, '/projects'], [/\bLLMs door\b/i, '/agent'], [/\bwebsite door\b/i, '/home/']];
   var KEY = 'arc-trip', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function known(path) { if (PLACES[path]) return path; var bare = path.replace(/\/+$/, ''); return PLACES[bare] ? bare : PLACES[bare + '/'] ? bare + '/' : null; }
   /** The first place in ARC's words that is on the list. */
-  function pick(reply) {
+  function pick(reply, asked) {
     var m, re = /https:\/\/(?:www\.)?hueandlogic\.com([^\s"'<>)\]]*)/g;
     while ((m = re.exec(reply))) { var p = known(m[1].replace(/[.,;:!]+$/, '').replace(/\?$/, '') || '/'); if (p) return { path: p, name: PLACES[p][0], door: PLACES[p][1] }; }
-    var said = [['HUE', '/hue'], ['LOGIC', '/logic'], ['SENTINEL', '/sentinel'], ['INTEL', '/jodo/?go=intel'], ['SYNTHESIS', '/synthesis']].filter(function (d) { return new RegExp('\\b' + d[0] + '\\b').test(reply); });
-    return said.length === 1 ? { path: said[0][1], name: PLACES[said[0][1]][0], door: PLACES[said[0][1]][1] } : null;
+    // No address: go by the name. Asked to be taken, the first place named is the one meant. Otherwise only when just one is named.
+    var said = NAMES.map(function (d) { var at = reply.search(d[0]); return { at: at, path: d[1] }; }).filter(function (d) { return d.at >= 0; }).sort(function (x, y) { return x.at - y.at; });
+    if (!said.length || (said.length > 1 && !wants(asked || ''))) return null;
+    return { path: said[0].path, name: PLACES[said[0].path][0], door: PLACES[said[0].path][1] };
   }
   /** Did the visitor ask to be moved, or only ask a question? */
   function wants(asked) { return /\b(take|bring|lead|send|walk|show|guide)\s+(me|us)\b|\b(go|get|jump|navigate)\s+(me\s+)?to\b|\bopen\b|\bwhere\s+(is|are|do|can|would)\b|\bpull up\b/i.test(asked); }
@@ -66,7 +69,7 @@
   function here(path) { return location.pathname.replace(/\/+$/, '') === path.split('?')[0].replace(/\/+$/, ''); }
   function go(asked, place) { remember(asked, place); location.href = place.path; }
   api.answer = function (asked, reply) {
-    var place = pick(reply), asks = wants(asked);
+    var place = pick(reply, asked), asks = wants(asked);
     if (!place || here(place.path)) { if (place || asks) { var f = best(asked); if (f) tell('ARC lit up "' + spotlight(f) + '".', [['Close', shut]]); } return; }
     if (asks) { tell('ARC is taking you to ' + place.name + '.', [['Stay here', shut]]); timer = setTimeout(function () { go(asked, place); }, 2600); }
     else tell('ARC can take you to ' + place.name + '.', [['Take me there', function () { go(asked, place); }, true], ['No thanks', shut]]);

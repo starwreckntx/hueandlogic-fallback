@@ -57,7 +57,7 @@
   function button(label, main, f) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (main) b.className = 'main'; b.addEventListener('click', f); acts.appendChild(b); return b; }
   function clear() { clearTimeout(timer); acts.textContent = ''; state.held = false; show(null); }
   function lead(asked, reply) {
-    var place = window.hlGuide && hlGuide.pick(reply); if (!place || !place.door) return;
+    var place = window.hlGuide && hlGuide.pick(reply, asked); if (!place || !place.door) return;
     var door = by[place.door]; state.held = true; show(place.door); state.place = place.path;
     function go() { hlGuide.remember(asked, place); through(place.door, place.path); }
     var words = place.path === door.href || place.path + '/' === door.href ? 'Go through the ' + door.label.replace(/^[A-Z]+$/, function (w) { return w[0] + w.slice(1).toLowerCase(); }) + ' door' : 'Take me to ' + place.name;
