@@ -44,7 +44,8 @@ h1{font-weight:300;font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing
 #wash{position:fixed;inset:0;z-index:90;opacity:0;pointer-events:none;transition:opacity .4s ease-in}#wash.on{opacity:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:760px){.scene #panel{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 56px)}h1{font-size:25px}.small{padding:0 14px}}
-@media(max-height:560px){.scene h1{display:none}.scene #panel{width:min(440px,calc(100vw - 400px))}}
+/* A phone held sideways: a narrower panel leaves the doors in view. The width test matters: an open keyboard makes an upright phone this short too, and a box with no room types backwards. */
+@media(max-height:560px){.scene h1{display:none}}@media(max-height:560px) and (min-width:640px){.scene #panel{width:min(440px,calc(100vw - 400px))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
